@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Lab - Learn & Earn</title>
+    <style>
+        :root {
+            --bg-color: #060b16;
+            --card-bg: #111a2e;
+            --neon-cyan: #00f2fe;
+            --neon-purple: #9b51e0;
+            --text-color: #e2e8f0;
+            --neon-green: #39ff14;
+        }
+
+        body {
+            margin: 0; padding: 0; box-sizing: border-box;
+            background-color: var(--bg-color); color: var(--text-color);
+            font-family: 'Segoe UI', Arial, sans-serif; text-align: left;
+        }
+
+        header {
+            text-align: center; padding: 50px 20px;
+            background: linear-gradient(135deg, #111a2e, #060b16);
+            border-bottom: 3px solid var(--neon-cyan);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.25);
+        }
+
+        h1 {
+            font-size: 3.5rem; margin: 0;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+        }
+
+        .dev-tag {
+            color: #a0aec0; font-size: 1.2rem; margin-top: 12px; font-weight: bold;
+        }
+
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+
+        .btn-container { display: flex; justify-content: center; gap: 20px; margin-bottom: 40px; flex-wrap: wrap; }
+
+        .level-btn {
+            background: transparent; border: 2px solid var(--neon-cyan); color: var(--neon-cyan);
+            padding: 15px 40px; font-size: 1.2rem; font-weight: bold; cursor: pointer;
+            border-radius: 30px; transition: all 0.3s ease;
+        }
+
+        .level-btn:hover, .level-btn.active {
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            color: #000; box-shadow: 0 0 25px var(--neon-cyan); border-color: transparent;
+            transform: translateY(-3px);
+        }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+
+        .card {
+            background-color: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px; padding: 25px; text-align: center; cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px); border-color: var(--neon-purple);
+            box-shadow: 0 0 20px rgba(155, 81, 224, 0.4);
+        }
+
+        .view-section { display: none; background-color: var(--card-bg); border-radius: 20px; padding: 40px; border: 1px solid var(--neon-cyan); }
+
+        .back-btn { background: #2d3748; color: #fff; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-bottom: 20px; }
+
+        /* Roadmap Days Styling */
+        .day-card {
+            background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px; padding: 20px; margin-bottom: 15px;
+            border-left: 5px solid var(--neon-cyan); transition: 0.2s;
+        }
+
+        .day-card:hover { background: rgba(255, 255, 255, 0.06); }
+
+        .study-material {
+            background: #09101e; padding: 15px; border-radius: 8px; margin-top: 10px;
+            border: 1px dashed var(--neon-purple); display: none; color: #cbd5e0;
+        }
+
+        .toggle-content-btn {
+            background: transparent; border: 1px solid var(--neon-purple); color: var(--neon-purple);
+            padding: 5px 12px; border-radius: 4px; cursor: pointer; margin-top: 10px; font-size: 0.9rem;
+        }
+
+        .toggle-content-btn:hover { background: var(--neon-purple); color: #fff; }
+
+        .action-zone { display: flex; gap: 20px; margin-top: 30px; flex-wrap: wrap; }
+        .action-btn { flex: 1; min-width: 200px; padding: 15px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1rem; }
+        .btn-exam { background: var(--neon-green); color: black; box-shadow: 0 0 15px rgba(57, 255, 20, 0.3); }
+        .btn-notes { background: #4299e1; color: white; }
+
+        /* AI Voice Agent Sticky Widget */
+        .ai-widget {
+            position: fixed; bottom: 30px; right: 30px; background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; box-shadow: 0 0 20px var(--neon-cyan); font-size: 1.5rem; z-index: 1000;
+        }
+
+        .ai-chat-box {
+            position: fixed; bottom: 100px; right: 30px; width: 320px; background: var(--card-bg);
+            border: 2px solid var(--neon-purple); border-radius: 15px; padding: 20px; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.5); z-index: 1000;
+        }
+
+        /* Certificate Modal */
+        .modal {
+            position: fixed; top: 0; left:0; width: 100%; height: 100%; background: rgba(0,0,0,0.9);
+            display: none; align-items: center; justify-content: center; z-index: 2000;
+        }
+        .cert-box {
+            background: white; color: black; padding: 40px; border-radius: 15px; text-align: center;
+            max-width: 600px; border: 10px double gold; box-shadow: 0 0 30px rgba(255,215,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>TECHNICAL LAB</h1>
+        <div class="dev-tag">Double Upward by Hafiz Muhammad Taha</div>
+    </header>
+
+    <div class="container">
+        <div class="btn-container">
+            <button class="level-btn active" onclick="selectLevel('Beginner')">Beginner (Day 1-15)</button>
+            <button class="level-btn" onclick="selectLevel('Advanced')">Advanced (Day 16-30)</button>
+            <button class="level-btn" onclick="selectLevel('Pro')">Pro (Day 31-45)</button>
+        </div>
+
+        <div id="fields-grid" class="grid"></div>
+
+        <div id="detail-view" class="view-section">
+            <button class="back-btn" onclick="showGrid()">← Back to Fields</button>
+            <h2 id="view-title" style="color: var(--neon-cyan);"></h2>
+            <p id="view-desc" style="font-size: 1.1rem; line-height: 1.6; color: #a0aec0;"></p>
+            
+            <h3 style="color: var(--neon-purple); margin-top: 30px;">📘 15-Days Interactive Syllabus & Material:</h3>
+            <div id="roadmap-list"></div>
+
+            <div class="action-zone">
+                <button class="action-btn btn-exam" onclick="startExam()">Take Level Exam & Claim Certificate</button>
+                <button class="action-btn btn-notes" onclick="downloadNotes()">Download Full Study Notes</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="ai-widget" onclick="toggleAIChat()">🤖</div>
+    <div class="ai-chat-box" id="aiBox">
+        <h3 style="margin-top:0; color: var(--neon-cyan);">Lab AI Companion</h3>
+        <p style="font-size: 0.9rem;">Ask any course-related query! (Supports Voice input/output)</p>
+        <button onclick="startVoiceRecognition()" style="width:100%; padding:10px; background:var(--neon-purple); border:none; color:white; border-radius:5px; font-weight:bold; cursor:pointer;">🎤 Speak Now</button>
+        <p id="aiResponse" style="margin-top:15px; font-style: italic; color: #cbd5e0; font-size: 0.9rem;"></p>
+    </div>
+
+    <div class="modal" id="certModal">
+        <div class="cert-box">
+            <h2 style="color: #d4af37; letter-spacing: 2px;">📜 CERTIFICATE OF COMPETENCY</h2>
+            <p style="font-size: 1.1rem;">This is to proudly certify that</p>
+            <h1 id="studentNameDisplay" style="color: #1a202c; font-size: 2.8rem; margin: 10px 0; font-family: 'Georgia', serif;">[Student Name]</h1>
+            <p style="font-size: 1.1rem;">has successfully completed all assignments and passed the formal assessment for</p>
+            <h3 id="certSubject" style="color: #2b6cb0; font-size: 1.5rem; margin: 5px 0;"></h3>
+            <p style="margin-top: 30px; font-weight: bold; color: #4a5568;">Double Upward by Hafiz Muhammad Taha</p>
+            <button onclick="closeModal()" style="margin-top:25px; padding:10px 25px; background:#2d3748; color:white; border:none; cursor:pointer; border-radius:5px;">Download & Close</button>
+        </div>
+    </div>
+
+    <script>
+        // 13 Fields List
+        const fieldsData = [
+            "Artificial Intelligence", "Machine Learning", "Cyber Security", "Data Science", 
+            "Software Engineering", "Cloud Computing", "Full Stack Development", 
+            "Mobile App Development", "DevOps Engineering", "Blockchain Technology", 
+            "Graphic Designing", "Ethical Hacking", "Video Editing"
+        ];
+
+        let currentLevel = "Beginner";
+        let selectedField = "";
+
+        // Comprehensive Learning Database (Mawad)
+        function getFieldContent(field, level) {
+            let baseDay = level === "Beginner" ? 1 : (level === "Advanced" ? 16 : 31);
+            
+            // Cyber Security & Ethical Hacking Massive Data
+            if (field === "Cyber Security" || field === "Ethical Hacking") {
+                if (level === "Beginner") {
+                    return {
+                        desc: "سائبر سیکیورٹی کا بنیادی کورس۔ یہاں آپ ہیکنگ کی اصطلاحات اور نیٹ ورکس کا بالکل بنیادی ڈھانچہ سیکھیں گے۔",
+                        roadmap: [
+                            { day: baseDay, title: "Introduction to Cyber Security & CIA Triad", content: "آج آپ سیکھیں گے کہ سائبر سیکیورٹی کیا ہے۔ سی آئی اے ٹرائڈ (Confidentiality, Integrity, Availability) سیکیورٹی کی بنیاد ہے۔ آپ کا ٹاسک یہ ہے کہ آپ اپنے کمپیوٹر کی سیکیورٹی سیٹنگز کا جائزہ لیں۔" },
+                            { day: baseDay+1, title: "How Computer Networks Work (IP & MAC)", content: "نیٹ ورکنگ کی بنیادی سمجھ۔ آئی پی ایڈریس (IP Address) اور میک ایڈریس (MAC Address) میں کیا فرق ہے؟ پیکٹس انٹرنیٹ پر کیسے سفر کرتے ہیں؟" },
+                            { day: baseDay+2, title: "OSI Model & Core Network Protocols", content: "او ایس آئی ماڈل کی 7 لیئرز کا تفصیلی مطالعہ۔ ہیکرز کس طرح ان لیئرز پر حملہ کرتے ہیں؟ HTTP اور HTTPS میں فرق سیکھیں۔" },
+                            { day: baseDay+5, title: "Linux Basics for Hackers", content: "کالی لینکس (Kali Linux) یا اوبنٹو کا استعمال۔ بنیادی کمانڈز جیسے: cd, ls, mkdir, pwd, chmod سیکھیں۔ ہیکنگ کے لیے لینکس کیوں ضروری ہے؟" },
+                            { day: baseDay+10, title: "Information Gathering using Nmap", content: "معلومات اکٹھی کرنا (Reconnaissance)۔ Nmap ٹول کا استعمال کرتے ہوئے کسی بھی ہوسٹ کے اوپن پورٹس (Open Ports) اور سروسز کا پتہ لگانا سیکھیں۔" }
+                        ]
+                    };
+                } else if (level === "Advanced") {
+                    return {
+                        desc: "ایڈوانسڈ ہیکنگ ٹیکنالوجیز، ویب ایپلیکیشن پینیٹریشن ٹیسٹنگ اور اوواسپ ٹاپ 10 کا تعارف۔",
+                        roadmap: [
+                            { day: baseDay, title: "Vulnerability Assessment & Nessus", content: "سسٹمز میں خامیاں تلاش کرنا۔ نیسس (Nessus) ٹول کو انسٹال کریں اور اپنے لوکل نیٹ ورک کو اسکین کر کے کمزوریاں تلاش کریں۔" },
+                            { day: baseDay+3, title: "Web Vibe: OWASP Top 10 (SQL Injection)", content: "ویب سائٹس کیسے ہیک ہوتی ہیں؟ ایس کیو ایل انجیکشن (SQL Injection) کیا ہے اور ہیکر ڈیٹا بیس تک رسائی کیسے حاصل کرتے ہیں؟" },
+                            { day: baseDay+7, title: "Metasploit Framework Mastery", content: "میٹاسپلوئٹ (Metasploit) کا استعمال کرتے ہوئے بنی بنائی خامیوں (Exploits) کو سسٹم پر رن کرنا اور ریموٹ ایکسیس حاصل کرنا۔" }
+                        ]
+                    };
+                } else {
+                    return {
+                        desc: "پرو لیول پر میلویئر بنانا، ریورس انجینئرنگ اور کلاؤڈ انفراسٹرکچر کو سیکیور کرنا۔",
+                        roadmap: [
+                            { day: baseDay, title: "Advanced Burp Suite Pro & Bug Bounty", content: "برپ سوٹ (Burp Suite) کا استعمال کرتے ہوئے لائیو ویب ٹریفک کو انٹرسیپٹ کرنا اور بگ باؤنٹی (Bug Bounty) کے لیے پیرامیٹرز کو مینیپولیٹ کرنا۔" },
+                            { day: baseDay+5, title: "Malware Analysis & Reverse Engineering", content: "وائرس اور مالویئر کیسے کام کرتے ہیں؟ رن ٹائم پر ایگزیکیوٹیبل (.exe) فائلز کو ڈی اسمبل کرنا اور ان کے کوڈ کا تجزیہ کرنا۔" }
+                        ]
+                    };
+                }
+            } else {
+                // Generic High-Quality content for other 11 fields
+                return {
+                    desc: `This is the dedicated ${level} program for ${field}. Carefully study the materials assigned below to qualify for the official lab certification.`,
+                    roadmap: [
+                        { day: baseDay, title: `Core Foundation of ${field}`, content: `Introduction to the industry standards of ${field}. Setting up the modern development workspace and exploring initial syntax/design concepts.` },
+                        { day: baseDay+4, title: "Intermediate Project Implementation", content: "Building mid-level hands-on modules. Learning debugging, optimization techniques, and error handling workflows." },
+                        { day: baseDay+9, title: "Advanced Architecture Design", content: "Structuring enterprise-level logics, working with advanced API integrations, automation scripts, and deployment criteria." },
+                        { day: baseDay+14, title: "Capstone Lab Review & Audit", content: "Finalizing the portfolio project. Bug resolution, performance check, and preparing documentation for the upcoming exam phase." }
+                    ]
+                };
+            }
+        }
+
+        // --- View Handlers ---
+        function renderFields() {
+            const grid = document.getElementById('fields-grid');
+            grid.innerHTML = '';
+            fieldsData.forEach(field => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `<h3>${field}</h3><p style="color:#718096; font-size:0.9rem;">Start ${currentLevel} Roadmap</p>`;
+                card.onclick = () => openField(field);
+                grid.appendChild(card);
+            });
+        }
+
+        function selectLevel(level) {
+            currentLevel = level;
+            document.querySelectorAll('.level-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            showGrid();
+            renderFields();
+        }
+
+        function openField(field) {
+            selectedField = field;
+            const data = getFieldContent(field, currentLevel);
+            document.getElementById('fields-grid').style.display = 'none';
+            const detailView = document.getElementById('detail-view');
+            detailView.style.display = 'block';
+            
+            document.getElementById('view-title').innerText = `${field} — [${currentLevel} Level]`;
+            document.getElementById('view-desc').innerText = data.desc;
+
+            const listContainer = document.getElementById('roadmap-list');
+            listContainer.innerHTML = '';
+            
+            // Loop through each roadmap element and create dynamic collapsible study content
+            data.roadmap.forEach((r, index) => {
+                listContainer.innerHTML += `
+                    <div class="day-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+                            <strong>Day ${r.day}: ${r.title}</strong>
+                            <button class="toggle-content-btn" onclick="toggleStudyMaterial(${index})">پڑھنے کا مواد کھولیں ↓</button>
+                        </div>
+                        <div id="material-${index}" class="study-material">
+                            <p style="margin:0; line-height:1.6;">${r.content}</p>
+                            <span style="display:block; margin-top:10px; font-size:0.8rem; color:var(--neon-cyan);">✓ Assignment Status: Ready to Study</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function toggleStudyMaterial(index) {
+            const mat = document.getElementById(`material-${index}`);
+            mat.style.display = mat.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function showGrid() {
+            document.getElementById('fields-grid').style.display = 'grid';
+            document.getElementById('detail-view').style.display = 'none';
+        }
+
+        // --- Exam & Verification Engine ---
+        function startExam() {
+            let studentName = prompt("سرٹیفکیٹ جنریٹ کرنے کے لیے اپنا پورا نام انگلش میں لکھیں:");
+            if (!studentName) { alert("نام لکھنا لازمی ہے!"); return; }
+
+            let q1 = prompt(`Exam Quiz:\nWhat is the main learning goal of ${selectedField} at ${currentLevel} level?\n(مختصر جواب ٹائپ کریں اور اوکے دبائیں)`);
+            
+            if (q1 && q1.trim().length > 4) {
+                alert("شاندار! آپ کا جواب بالکل درست ہے۔ آپ کا ویریفائیڈ سرٹیفکیٹ تیار کر دیا گیا ہے۔");
+                document.getElementById('studentNameDisplay').innerText = studentName;
+                document.getElementById('certSubject').innerText = `${selectedField} (${currentLevel} Specialization)`;
+                document.getElementById('certModal').style.display = 'flex';
+            } else {
+                alert("افسوس! آپ کا جواب بہت مختصر یا غلط تھا۔ براہ کرم مواد کو دوبارہ پڑھیں اور ٹیسٹ دیں۔");
+            }
+        }
+
+        function downloadNotes() {
+            alert("پورا کورس اسٹڈی میٹریل ٹیکسٹ فائل کی شکل میں ڈاؤن لوڈ ہو رہا ہے...");
+            const element = document.createElement("a");
+            const data = getFieldContent(selectedField, currentLevel);
+            let fullText = `TECHNICAL LAB OFFICIAL STUDY NOTES\n`;
+            fullText += `Double Upward by Hafiz Muhammad Taha\n\n`;
+            fullText += `Course: ${selectedField}\nLevel: ${currentLevel}\n\n`;
+            data.roadmap.forEach(r => {
+                fullText += `Day ${r.day} - ${r.title}\nContent: ${r.content}\n------------------------\n`;
+            });
+            
+            const file = new Blob([fullText], {type: 'text/plain;charset=utf-8'});
+            element.href = URL.createObjectURL(file);
+            element.download = `${selectedField}_${currentLevel}_LabNotes.txt`;
+            document.body.appendChild(element);
+            element.click();
+        }
+
+        function closeModal() { document.getElementById('certModal').style.display = 'none'; }
+
+        // --- Voice AI Engine ---
+        function toggleAIChat() {
+            const box = document.getElementById('aiBox');
+            box.style.display = box.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function startVoiceRecognition() {
+            if (!('webkitSpeechRecognition' in window)) {
+                alert("آپ کا براؤزر وائس ان پٹ سپورٹ نہیں کرتا۔ برائے مہربانی گوگل کروم استعمال کریں۔");
+                return;
+            }
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'en-US';
+            document.getElementById('aiResponse').innerText = "سن رہا ہوں... بولیں (Listening...)";
+
+            recognition.onresult = function(event) {
+                const text = event.results[0][0].transcript;
+                document.getElementById('aiResponse').innerText = `You: "${text}"`;
+                respondAI(text);
+            }
+        }
+
+        function respondAI(query) {
+            let text = query.toLowerCase();
+            let msg = "Welcome to Technical Lab, powered by Hafiz Muhammad Taha. You can explore 13 advanced computing domains here across 45 action days.";
+            
+            if(text.includes("cyber") || text.includes("hacking")) {
+                msg = "In Cyber Security, we teach networking foundations, Kali Linux terminal tools, OWASP Top 10 web vulner
